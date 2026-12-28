@@ -19,6 +19,64 @@ Status: **Build**: a real gap remains, and this project designs and builds the a
 | Estimated effort for v1 | L (3+ months) |
 | Problems backed by published sources | 8 of 8 (16 citations) |
 
+## Run the MVP
+
+The first version is a web app in [`web/`](web). It needs [Node.js](https://nodejs.org) 20 or newer to serve it, and nothing to install.
+
+```
+git clone -b mvp-v1 https://github.com/tarun-km/dyslexia-companion.git
+cd dyslexia-companion
+node tools/serve.mjs
+```
+
+Open <http://localhost:8080> in Chrome or Edge. Demo pages in eight languages are included, and "Try with a sample photo" runs a real scan.
+
+Run the tests:
+
+```
+node --test
+```
+
+To use it on a phone, put the `web/` folder on any https host. Offline use and sharing from other apps need https.
+
+| Setup | Home | Reader | Word card |
+|---|---|---|---|
+| ![Choosing a language in Hindi](docs/screenshots/01-setup-language.png) | ![Home screen with a large Scan a page button](docs/screenshots/03-home.png) | ![Hindi page with one word highlighted and other lines dimmed](docs/screenshots/04-reader.png) | ![A Hindi word split into its parts](docs/screenshots/05-word-card.png) |
+
+| Scan | Write | Settings | Page colour |
+|---|---|---|---|
+| ![A photo being read](docs/screenshots/06-scan.png) | ![A message with spelling suggestions](docs/screenshots/07-write.png) | ![Letter size and spacing controls](docs/screenshots/08-settings.png) | ![Choosing a page colour in Hindi](docs/screenshots/02-setup-colour.png) |
+
+### What works
+
+- Scan a photo or screenshot in Hindi, Marathi, Tamil, Telugu, Bengali, Kannada, Gujarati or English, on the device.
+- Hear it with each word highlighted, and a ruler that follows. Without a voice, the words light up silently.
+- Tap a word to see its parts, compare it with the photo, or fix it.
+- Spelling help for English and common Hinglish, a check for mixed-up words, and listen before you share.
+- Offline after the first visit. Scanning needs one tap in Settings to save its files (about 6 MB for each language).
+
+### What is mock or DRAFT
+
+- The sample photos are drawn by computer, not taken with a camera.
+- Hindi, Marathi and Tamil interface text, all sample pages, the Hinglish list, the confusion rules and the word meanings are **DRAFT**. No native speaker or special educator has checked them.
+
+### What is not built yet
+
+- The ruler over other apps, the spelling keyboard and an installable Android app. [`app/`](app) holds only tested ruler maths ([details](docs/SLICE_1.md)).
+- PDF files, handwriting, and spelling help in Indian scripts.
+
+### What has been measured, and what has not
+
+| Check | Result |
+|---|---|
+| Scan accuracy, one clean computer-made page each | English, Hindi, Marathi: all words right. Tamil: 97%. Telugu, Bengali, Kannada, Gujarati: not measured |
+| Intended word in the top 4 suggestions, Holbrook corpus (944 school-age errors) | 69%, against 62% for ordinary typo matching |
+| Same, Birkbeck corpus (738-error sample; scoring was tuned on this corpus) | 68%, against 47% |
+
+**Not tested:** real photos of textbooks, any real phone, Indian-language voices (only an English Windows voice was checked), comparison with Gboard, screen readers, and dyslexic users. The [success goals](#how-we-will-know-it-works) are still goals.
+
+Design notes: [problem](docs/mvp/01-problem.md), [what exists](docs/mvp/02-landscape.md), [solution](docs/mvp/03-solution.md). Third-party parts: [THIRD_PARTY.md](THIRD_PARTY.md).
+
 ## Who it is for
 
 A 12-year-old dyslexic student in a tier-2 Indian city (Hindi/Marathi/Tamil medium) on an 8,000-rupee Android phone shared with a parent, with no school licence for Read&Write or Ghotit.
@@ -159,7 +217,7 @@ Everyone is welcome: fork this repo, create your own branch, and send a pull req
 
 ## Disclaimer
 
-This project is at the research and design stage. The problem statements were researched with AI-assisted web research; unsourced entries and verdicts about existing tools are researcher judgement and may be wrong. It is not a medical device or an emergency service, and nothing here should be relied on for health or safety until it has been tested with real users and qualified professionals. Product names mentioned belong to their owners. Full disclaimer: [ABOUT.md](ABOUT.md#disclaimer-these-projects-belong-to-everyone).
+This project is an early MVP that has not been tested with its users. The problem statements were researched with AI-assisted web research; unsourced entries and verdicts about existing tools are researcher judgement and may be wrong. It is not a medical device or an emergency service, and nothing here should be relied on for health or safety until it has been tested with real users and qualified professionals. Product names mentioned belong to their owners. Full disclaimer: [ABOUT.md](ABOUT.md#disclaimer-these-projects-belong-to-everyone).
 
 ## Licence
 

@@ -1,0 +1,12 @@
+{
+  "name": "dyslexia-companion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free offline reading and writing aid for dyslexic learners",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test"
+  }
+}

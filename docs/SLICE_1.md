@@ -1,11 +1,9 @@
-# Slice 1: reading ruler core and reading profile (LRN-015, LRN-010)
+# Android skeleton (`app/`)
 
-What is here:
+- `ruler/RulerGeometry.kt`: layout maths for a clear reading band with dimmed areas above and below.
+- `profile/ReadingProfile.kt`: reading preferences, kept within safe ranges.
+- Eight unit tests. They compile and pass (28 December 2026, Gradle 8.11.1, JDK 21, compile SDK 35).
 
-- `ruler/RulerGeometry.kt`: pure layout maths for the line-focus ruler (clear band plus dimmed areas above and below). No Android types.
-- `profile/ReadingProfile.kt`: the learner's reading preferences with range clamping. Stored on device only (storage not yet wired).
-- JVM unit tests for both.
+There is no screen, no overlay service and no Gradle wrapper yet, so this is not an installable app. The working product is the web app in [`web/`](../web).
 
-Not yet here (next slices): the AccessibilityService overlay that draws the ruler over any app, the one-time setup wizard, storage, scan-and-listen (OCR and TTS), and the spelling-assist keyboard.
-
-Run the tests with Android Studio (or `./gradlew :app:testDebugUnitTest`). This slice was written without an Android SDK on the authoring machine, so it has not been compiled or run yet.
+To run the tests, open the folder in Android Studio, or with Gradle 8.11 and JDK 17 or 21 installed: `gradle :app:testDebugUnitTest`.

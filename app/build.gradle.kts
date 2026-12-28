@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "org.arena.dyslexia"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "org.arena.dyslexia"
